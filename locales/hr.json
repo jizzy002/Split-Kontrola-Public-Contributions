@@ -354,7 +354,8 @@
     "descriptions": {
       "help": "Odgovori i upute za kartu",
       "feedback": "Pošalji problem ili prijedlog",
-      "travel": "Vozni red i nedavne obavijesti"
+      "travel": "Vozni red i nedavne obavijesti",
+      "changelog": "Nedavne promjene i poboljšanja"
     },
     "reload": "Provjeri ponovno",
     "todayBadge": "Danas",
@@ -369,6 +370,16 @@
     "noticeOldAria": "Starija obavijest",
     "todayHintReadBody": "Označeno kao pročitano — obavijest na karti je skrivena za današnju objavu. Prekidačem ispod možeš je ponovno prikazati.",
     "markAsRead": "Označi kao pročitano",
-    "markedAsRead": "Označeno kao pročitano"
+    "markedAsRead": "Označeno kao pročitano",
+    "changelog": "Što je novo",
+    "changelogCurrent": "Trenutna verzija",
+    "changelogAdded": "Dodano",
+    "changelogChanged": "Promijenjeno",
+    "changelogFixed": "Ispravljeno",
+    "changelogLoading": "Učitavanje promjena…",
+    "changelogError": "Promjene se nisu mogle učitati.",
+    "changelogFull": "Potpuni javni popis promjena",
+    "changelogHint": "Novosti u ovom ažuriranju",
+    "dismissChangelogHint": "Sakrij obavijest o ažuriranju"
   }
 }

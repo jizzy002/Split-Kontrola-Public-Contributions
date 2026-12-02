@@ -349,7 +349,8 @@
     "descriptions": {
       "help": "Find answers and learn the map",
       "feedback": "Tell us about a problem or idea",
-      "travel": "Timetables and recent service notices"
+      "travel": "Timetables and recent service notices",
+      "changelog": "Recent changes and improvements"
     },
     "reload": "Check again",
     "todayBadge": "Today",
@@ -362,6 +363,16 @@
     "noticeOldAria": "Older notice",
     "todayHintReadBody": "Marked as read — the map hint is hidden for today’s notice. Toggle below to show it again.",
     "markAsRead": "Mark as read",
-    "markedAsRead": "Marked as read"
+    "markedAsRead": "Marked as read",
+    "changelog": "What's new",
+    "changelogCurrent": "Current version",
+    "changelogAdded": "Added",
+    "changelogChanged": "Changed",
+    "changelogFixed": "Fixed",
+    "changelogLoading": "Loading changes…",
+    "changelogError": "Changes could not be loaded.",
+    "changelogFull": "Full public changelog",
+    "changelogHint": "What's new in this update",
+    "dismissChangelogHint": "Dismiss update hint"
   }
 }
