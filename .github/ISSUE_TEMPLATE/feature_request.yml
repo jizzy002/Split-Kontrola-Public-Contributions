@@ -1,0 +1,34 @@
+name: Feature Request / Prijedlog značajke
+description: Suggest an improvement or new feature for Split Kontrola / Predloži poboljšanje ili novu značajku
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Split Kontrola! Keep suggestions free of personal data, license plates, and garage numbers.
+        Hvala što pomažeš poboljšati Split Kontrolu! Nemoj navoditi osobne podatke, registracije ni garažne brojeve.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need / Problem ili potreba
+      description: What problem does this solve for bus riders in Split? / Koji problem ovo rješava za putnike u Splitu?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Predloženo rješenje
+      description: Describe how you envision this working. / Opiši kako bi ovo trebalo raditi.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Razmotrene alternative
+      description: Any alternative ideas or workarounds? / Postoje li druga rješenja ili zaobilazni načini?
+    validations:
+      required: false

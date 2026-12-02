@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Split Kontrola (Live App / Aplikacija uživo)
+    url: https://splitkontrola.aldjan.com
+    about: Open the live Split Kontrola bus map and PWA / Otvori kartu autobusa uživo
+  - name: Privacy Notice / Pravila privatnosti
+    url: https://splitkontrola.aldjan.com/privacy
+    about: Read how Split Kontrola handles location, cookies, and anonymity / Pročitaj kako Split Kontrola štiti privatnost
+  - name: FAQ (English)
+    url: https://github.com/jizzy002/Split-Kontrola-Public-Contributions/blob/main/docs/en/faq.md
+    about: Frequently asked questions about live positions, reports, and PWA installation
+  - name: Česta pitanja (Hrvatski FAQ)
+    url: https://github.com/jizzy002/Split-Kontrola-Public-Contributions/blob/main/docs/hr/faq.md
+    about: Odgovori na česta pitanja o lokacijama uživo, prijavama i instalaciji aplikacije
+  - name: Security Policy / Prijava sigurnosnih propusta
+    url: https://github.com/jizzy002/Split-Kontrola-Public-Contributions/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately to mail@aldjan.com (never in public issues)

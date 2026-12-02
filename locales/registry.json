@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "defaultLanguage": "hr",
+  "referenceLanguage": "en",
+  "languages": [
+    {
+      "code": "hr",
+      "name": "Croatian",
+      "nativeName": "Hrvatski",
+      "dir": "ltr",
+      "status": "official",
+      "maintainers": [
+        "jizzy002"
+      ]
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "dir": "ltr",
+      "status": "official",
+      "maintainers": [
+        "jizzy002"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+name: Bug Report / Prijava greške
+description: Report a bug in Split Kontrola (public UI or map issue) / Prijavi grešku u Split Kontroli
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **PRIVACY WARNING / UPOZORENJE O PRIVATNOSTI**
+        >
+        > **EN:** **Never post bus license plates, garage numbers, personal data, or your GPS coordinates** in public issues or screenshots. Blur or crop any identifying details before uploading.
+        >
+        > **HR:** **Nikada ne objavljuj registracijske oznake autobusa, garažne brojeve, osobne podatke niti svoje GPS koordinate** u javnim prijavama ili snimkama zaslona. Zamuti ili izreži takve podatke prije slanja.
+        >
+        > For security vulnerabilities, do **not** open a public issue — email **mail@aldjan.com** (see `SECURITY.md`).
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened? / Što se dogodilo?
+      description: Describe the bug clearly. / Jasno opiši problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour / Očekivano ponašanje
+      description: What did you expect to see instead? / Što se trebalo dogoditi?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page / Stranica
+      description: Which page were you using? / Koju si stranicu koristio/la?
+      options:
+        - "/ (Map / Karta)"
+        - "/privacy (Privacy / Privatnost)"
+        - "Other / Ostalo"
+    validations:
+      required: true
+
+  - type: input
+    id: device_os
+    attributes:
+      label: Device and OS / Uređaj i operativni sustav
+      placeholder: e.g. Pixel 8 · Android 15, iPhone 14 · iOS 18, Windows 11
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Preglednik
+      placeholder: e.g. Chrome 131, Safari 18, Firefox 133
+    validations:
+      required: true
+
+  - type: input
+    id: language
+    attributes:
+      label: App language (ISO code) / Jezik aplikacije (ISO oznaka)
+      placeholder: e.g. hr, en
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pwa
+    attributes:
+      label: Installed as PWA (Home Screen app)? / Instalirano kao PWA aplikacija?
+      options:
+        - "Yes / Da"
+        - "No / Ne"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or extra context (optional) / Snimka zaslona ili dodatne napomene (neobavezno)
+      description: Remember to blur or crop any bus plates, garage numbers, or personal/GPS details before pasting screenshots. / Zamuti ili izreži registracije, garažne brojeve, osobne podatke i GPS detalje prije dodavanja slike.
+    validations:
+      required: false

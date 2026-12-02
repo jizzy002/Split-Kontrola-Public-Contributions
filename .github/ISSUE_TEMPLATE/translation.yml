@@ -1,0 +1,43 @@
+name: Translation Issue / Ispravak prijevoda
+description: Report a typo, mistranslation, or missing context in a UI language / Prijavi grešku u prijevodu sučelja
+title: "[Translation]: "
+labels: ["translation", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you want to submit a new language or edit multiple strings directly, you can also open a Pull Request — see `locales/README.md` and `CONTRIBUTING.md`.
+
+  - type: input
+    id: language_code
+    attributes:
+      label: ISO language code / ISO oznaka jezika
+      description: Two-letter ISO 639-1 code or regional BCP 47 tag (e.g. hr, en, de, pt-BR).
+      placeholder: hr
+    validations:
+      required: true
+
+  - type: input
+    id: screen_or_key
+    attributes:
+      label: Screen or locale key / Zaslon ili ključ prijevoda
+      description: Where in the app does it appear, or what is the key in `locales/*.json`?
+      placeholder: e.g. Map drawer · vehicle.routeMismatch
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_text
+    attributes:
+      label: Current text & issue / Trenutačni tekst i problem
+      description: What does the app show now and why is it wrong or awkward?
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Suggested translation / Predloženi prijevod
+      description: Provide the improved wording (keep any `{{placeholders}}` intact).
+    validations:
+      required: true

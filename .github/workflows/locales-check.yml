@@ -1,0 +1,100 @@
+name: Locales Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  locales-check:
+    name: locales-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && 0 || 1 }}
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run validator self-test
+        run: node scripts/validate-locales.mjs --self-test
+
+      - name: Validate locales and registry
+        run: node scripts/validate-locales.mjs
+
+      - name: Guard protected files and contribution paths on PRs
+        if: github.event_name == 'pull_request' && github.actor != 'jizzy002'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+
+          const baseRef = process.env.BASE_REF || 'main';
+          const diffOut = execFileSync(
+            'git',
+            ['diff', '--name-status', `origin/${baseRef}...HEAD`],
+            { encoding: 'utf8' }
+          );
+
+          const errors = [];
+          const allowedNonOwnerPath = (filePath) => {
+            if (/^locales\/[a-z]{2}(-[A-Z]{2})?\.json$/.test(filePath) && filePath !== 'locales/en.json' && filePath !== 'locales/hr.json') {
+              return true;
+            }
+            if (filePath === 'locales/registry.json' || filePath === 'CREDITS.md') {
+              return true;
+            }
+            if (filePath.startsWith('docs/') && !filePath.startsWith('docs/images/')) {
+              return true;
+            }
+            return false;
+          };
+
+          for (const line of diffOut.split(/\r?\n/)) {
+            if (!line.trim()) continue;
+            const parts = line.split('\t');
+            const status = parts[0];
+            const filePath = parts[parts.length - 1];
+
+            if (filePath === 'locales/en.json' || filePath === 'locales/hr.json') {
+              errors.push(`PR cannot modify protected official locale: ${filePath}`);
+              continue;
+            }
+            if (filePath.startsWith('.github/workflows/') || filePath.startsWith('scripts/')) {
+              errors.push(`PR cannot modify protected automation/script path: ${filePath}`);
+              continue;
+            }
+            if (!allowedNonOwnerPath(filePath)) {
+              errors.push(`PR modifies path outside allowed community contribution paths (locales/<code>.json, locales/registry.json, docs/**, CREDITS.md): ${filePath}`);
+              continue;
+            }
+            if (!status.startsWith('D') && fs.existsSync(filePath)) {
+              const st = fs.statSync(filePath);
+              if ((st.mode & 0o111) !== 0) {
+                errors.push(`Executable files are not allowed in community PRs: ${filePath}`);
+              }
+              const buf = fs.readFileSync(filePath);
+              if (buf.includes(0)) {
+                errors.push(`Binary files are not allowed in community PRs: ${filePath}`);
+              }
+            }
+          }
+
+          if (errors.length > 0) {
+            for (const err of errors) console.error(`ERROR: ${err}`);
+            process.exit(1);
+          }
+          console.log('PR path and permission guard passed.');
+          EOF
