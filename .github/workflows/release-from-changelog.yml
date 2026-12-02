@@ -1,0 +1,101 @@
+name: Release from Changelog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - CHANGELOG.md
+      - .github/workflows/release-from-changelog.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: release-from-changelog
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Create GitHub Release for top CHANGELOG entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_SLUG: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import { execFileSync, spawnSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+
+          const changelog = fs.readFileSync('CHANGELOG.md', 'utf8').replace(/\r\n/g, '\n');
+          const match = changelog.match(/^## \[([^\]]+)\](?:\s*-\s*([0-9a-f]{7,}))?[^\n]*/m);
+          if (!match) {
+            console.log('No release entry found in CHANGELOG.md - skipping.');
+            process.exit(0);
+          }
+
+          const version = match[1].trim();
+          const shortSha = match[2]?.trim() ?? '';
+          if (version.toLowerCase() === 'unreleased') {
+            console.log('Top CHANGELOG entry is Unreleased - skipping.');
+            process.exit(0);
+          }
+
+          const startIdx = match.index;
+          const rest = changelog.slice(startIdx + match[0].length);
+          const endMatch = rest.match(/\n(?:---+\s*(?:\n|$)|## \[)/);
+          const rawBody = endMatch
+            ? changelog.slice(startIdx, startIdx + match[0].length + endMatch.index)
+            : changelog.slice(startIdx);
+          const notes = rawBody.trim() + '\n';
+
+          const tag = `v${version}`;
+          const title = shortSha ? `${version} - ${shortSha}` : version;
+
+          const existing = spawnSync(
+            'gh',
+            ['release', 'view', tag, '--repo', process.env.REPO_SLUG],
+            { stdio: 'ignore' },
+          );
+          if (existing.status === 0) {
+            console.log(`Release ${tag} already exists on ${process.env.REPO_SLUG} - skipping.`);
+            process.exit(0);
+          }
+
+          const tmpFile = path.join(os.tmpdir(), `release-notes-${Date.now()}.md`);
+          try {
+            fs.writeFileSync(tmpFile, notes, 'utf8');
+            execFileSync(
+              'gh',
+              [
+                'release',
+                'create',
+                tag,
+                '--repo',
+                process.env.REPO_SLUG,
+                '--target',
+                process.env.TARGET_SHA,
+                '--title',
+                title,
+                '--notes-file',
+                tmpFile,
+              ],
+              { stdio: 'inherit' },
+            );
+            console.log(`Published GitHub Release ${tag} (${title}).`);
+          } finally {
+            fs.rmSync(tmpFile, { force: true });
+          }
+          EOF
