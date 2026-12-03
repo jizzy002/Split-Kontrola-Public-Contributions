@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.0.3] - c5bebe1 — 2026-12-03
+
+### Changed
+
+- Remembers dismissing the update banner between visits until a new app version arrives, with a cleaner close button.
+- Moved the service notice read toggle inline beside the notices heading and trimmed the settings badge to a compact dot.
+- Simplified overlapping bus selection and improved map location and interaction handling.
+
+### Fixed
+
+- Polished mobile settings layout, vehicle card spacing, and map control alignment across small and dark screens.
+
+---
+
 ## [1.0.2] - 9a828cb — 2026-12-02
 
 ### Added
