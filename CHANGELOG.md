@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.0.4] - 243b7df — 2026-12-04
+
+### Changed
+
+- Redesigned Favourite lines in the bus finder as a compact card with star icons, count badge, and rounded quick-select pills.
+- Placed the all official Promet Split notices shortcut directly below the timetable link in Settings.
+
+### Fixed
+
+- Centered the freshness status badge vertically alongside the route number in vehicle details.
+
+---
+
 ## [1.0.3] - c5bebe1 — 2026-12-03
 
 ### Changed
